@@ -1,0 +1,35 @@
+@model SecureFileTransfer.Models.ViewModels.SetupTwoFactorViewModel
+@{
+    ViewData["Title"] = "Set up authenticator";
+}
+
+<h1 class="mb-4">Set up two-factor authentication</h1>
+<p>Scan this QR code with your authenticator app (Google Authenticator, Microsoft Authenticator, etc.).</p>
+
+<div class="row">
+    <div class="col-md-8">
+        <p>
+            <strong>Manual entry key:</strong>
+            <code>@Model.SharedKey</code>
+        </p>
+        <p>
+            <a href="@Model.AuthenticatorUri">Open in authenticator app</a>
+        </p>
+
+        <form asp-action="SetupTwoFactor" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Code" class="form-label"></label>
+                <input asp-for="Code" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Verify and complete registration</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="FilOverfoersel/FilOverfoersel.csproj" />
+  <Project Path="SecureFileTransfer.Tests/SecureFileTransfer.Tests.csproj" />
+  <Project Path="SecureFileTransfer/SecureFileTransfer.csproj" />
+</Solution>

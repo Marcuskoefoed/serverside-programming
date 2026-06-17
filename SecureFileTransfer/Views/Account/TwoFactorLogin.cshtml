@@ -1,0 +1,33 @@
+@model SecureFileTransfer.Models.ViewModels.TwoFactorViewModel
+@{
+    ViewData["Title"] = "Two-factor authentication";
+}
+
+<h1 class="mb-4">Two-factor authentication</h1>
+<p>Enter the code from your authenticator app.</p>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="TwoFactorLogin" method="post">
+            <input type="hidden" asp-for="ReturnUrl" />
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="Code" class="form-label"></label>
+                <input asp-for="Code" class="form-control" autocomplete="off" />
+                <span asp-validation-for="Code" class="text-danger"></span>
+            </div>
+
+            <div class="form-check mb-3">
+                <input asp-for="RememberMachine" class="form-check-input" />
+                <label asp-for="RememberMachine" class="form-check-label"></label>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Verify</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

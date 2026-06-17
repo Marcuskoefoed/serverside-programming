@@ -1,0 +1,65 @@
+@model FilOverfoersel.Models.ViewModels.TransferFileViewModel
+@{
+    ViewData["Title"] = "Fil overførsel";
+}
+
+<h1 class="mb-4">Fil overførsel app</h1>
+<p class="text-muted">
+    Vælg en fil og krypteringsmetode. Filen krypteres og sendes til SecureFileTransfer,
+    hvor den dekrypteres og gemmes til admin-brugeren.
+</p>
+
+<div class="row">
+    <div class="col-lg-7">
+        <form asp-action="Index" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            <div class="mb-3">
+                <label asp-for="File" class="form-label"></label>
+                <input asp-for="File" type="file" class="form-control" />
+                <span asp-validation-for="File" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="EncryptionMethod" class="form-label"></label>
+                <select asp-for="EncryptionMethod" class="form-select">
+                    <option value="rsa-hybrid">RSA hybrid (AES-CBC + RSA-OAEP)</option>
+                    <option value="aes-gcm">AES-GCM hybrid (AES-GCM + RSA-OAEP)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Encrypt and send</button>
+        </form>
+    </div>
+</div>
+
+@if (Model.Result is not null)
+{
+    var alertClass = Model.Result.Success ? "alert-success" : "alert-danger";
+    <div class="alert @alertClass mt-4">
+        <h2 class="h5">Response from SecureFileTransfer</h2>
+        <p><strong>Status:</strong> @(Model.Result.AuthenticationStatus ?? "Unknown")</p>
+        @if (!string.IsNullOrEmpty(Model.Result.FileName))
+        {
+            <p><strong>File:</strong> @Model.Result.FileName</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Result.StoredForUser))
+        {
+            <p><strong>Stored for:</strong> @Model.Result.StoredForUser</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Result.EncryptionMethod))
+        {
+            <p><strong>Method:</strong> @Model.Result.EncryptionMethod</p>
+        }
+        @if (!string.IsNullOrEmpty(Model.Result.PublicKeyFingerprint))
+        {
+            <p><strong>Public key fingerprint:</strong> <code>@Model.Result.PublicKeyFingerprint</code></p>
+        }
+        <p>@Model.Result.Message</p>
+    </div>
+}
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+
